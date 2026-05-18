@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Heart, Sparkles, Star, ArrowDown, Camera, BookOpen, MessageCircle, Users } from "lucide-react"
+import { Heart, Sparkles, Star, ArrowDown, Camera, BookOpen, MessageCircle, Users, Smile, Calendar } from "lucide-react"
 import { Header } from "@/components/header"
 import { AuthModal } from "@/components/auth-modal"
 import { AnimatedBackground } from "@/components/animated-background"
@@ -11,6 +11,10 @@ import { Notes } from "@/components/notes"
 import { Chat } from "@/components/chat"
 import { Friends } from "@/components/friends"
 import { Profile } from "@/components/profile"
+import { MusicPlayer } from "@/components/music-player"
+import { MoodTracker } from "@/components/mood-tracker"
+import { Wishlist } from "@/components/wishlist"
+import { SpecialDates } from "@/components/special-dates"
 import { useAuth } from "@/lib/auth-context"
 import { Button } from "@/components/ui/button"
 
@@ -125,6 +129,9 @@ export default function Home() {
     { icon: BookOpen, label: "Notlar", id: "notes", desc: "Fikirlerini yaz" },
     { icon: MessageCircle, label: "Sohbet", id: "chat", desc: "Mesajlas" },
     { icon: Users, label: "Arkadaslar", id: "friends", desc: "Baglantida kal" },
+    { icon: Smile, label: "Ruh Hali", id: "mood", desc: "Duygularini takip et" },
+    { icon: Star, label: "Dilekler", id: "wishlist", desc: "Hayallerini listele" },
+    { icon: Calendar, label: "Takvim", id: "dates", desc: "Ozel gunleri kaydet" },
   ]
 
   const renderContent = () => {
@@ -191,6 +198,12 @@ export default function Home() {
         return <Friends />
       case "profile":
         return <Profile />
+      case "mood":
+        return <MoodTracker />
+      case "wishlist":
+        return <Wishlist />
+      case "dates":
+        return <SpecialDates />
       default:
         return (
           <section className="relative min-h-screen flex flex-col items-center justify-center px-4 pt-16 overflow-hidden">
@@ -216,7 +229,7 @@ export default function Home() {
               </div>
 
               {/* Quick Actions */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
                 {features.map((feature) => (
                   <button
                     key={feature.id}
@@ -255,6 +268,9 @@ export default function Home() {
       <div className="relative z-10 pt-16">
         {renderContent()}
       </div>
+
+      {/* Music Player - only show when logged in */}
+      {user && <MusicPlayer />}
 
       {/* Footer */}
       {activeSection !== "chat" && (

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Menu, X, User, LogOut, Heart, Camera, Home, BookOpen, MessageCircle, Users, Settings, Sun, Moon } from "lucide-react"
+import { Menu, X, User, LogOut, Heart, Camera, Home, BookOpen, MessageCircle, Users, Settings, Sun, Moon, Music, Smile, Star, Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/lib/auth-context"
 import { useTheme } from "@/lib/theme-context"
@@ -23,6 +23,9 @@ export function Header({ onLoginClick, activeSection, onSectionChange }: HeaderP
     { label: "Notlar", id: "notes", icon: BookOpen },
     { label: "Sohbet", id: "chat", icon: MessageCircle },
     { label: "Arkadaslar", id: "friends", icon: Users },
+    { label: "Ruh Hali", id: "mood", icon: Smile },
+    { label: "Dilekler", id: "wishlist", icon: Star },
+    { label: "Takvim", id: "dates", icon: Calendar },
   ]
 
   const handleNavClick = (id: string) => {
