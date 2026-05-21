@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Heart, Sparkles, Star, ArrowDown, Camera, BookOpen, MessageCircle, Users, Smile, Calendar } from "lucide-react"
+import { Heart, Sparkles, Star, ArrowDown, Camera, BookOpen, MessageCircle, Users, Smile, Calendar, Target, Settings as SettingsIcon, Flame, Trophy } from "lucide-react"
 import { Header } from "@/components/header"
 import { AuthModal } from "@/components/auth-modal"
 import { AnimatedBackground } from "@/components/animated-background"
@@ -15,6 +15,8 @@ import { MusicPlayer } from "@/components/music-player"
 import { MoodTracker } from "@/components/mood-tracker"
 import { Wishlist } from "@/components/wishlist"
 import { SpecialDates } from "@/components/special-dates"
+import { Tasks } from "@/components/tasks"
+import { Settings } from "@/components/settings"
 import { useAuth } from "@/lib/auth-context"
 import { Button } from "@/components/ui/button"
 
@@ -23,10 +25,22 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("home")
   const [showSplash, setShowSplash] = useState(true)
   const [loadingProgress, setLoadingProgress] = useState(0)
+  const [userPoints, setUserPoints] = useState(0)
+  const [userStreak, setUserStreak] = useState(0)
   const { user, isLoading } = useAuth()
 
   // Target date: January 6, 2027
   const targetDate = new Date(2027, 0, 6, 0, 0, 0)
+
+  // Load user points and streak
+  useEffect(() => {
+    if (user) {
+      const points = localStorage.getItem(`meyra_points_${user.id}`)
+      const streak = localStorage.getItem(`meyra_streak_${user.id}`)
+      if (points) setUserPoints(parseInt(points))
+      if (streak) setUserStreak(parseInt(streak))
+    }
+  }, [user, activeSection])
 
   // Splash screen with 5 second loading animation
   useEffect(() => {
@@ -125,6 +139,7 @@ export default function Home() {
   }
 
   const features = [
+    { icon: Target, label: "Gorevler", id: "tasks", desc: "Gorevlerini tamamla" },
     { icon: Camera, label: "Galeri", id: "gallery", desc: "Anilirini sakla" },
     { icon: BookOpen, label: "Notlar", id: "notes", desc: "Fikirlerini yaz" },
     { icon: MessageCircle, label: "Sohbet", id: "chat", desc: "Mesajlas" },
@@ -132,6 +147,7 @@ export default function Home() {
     { icon: Smile, label: "Ruh Hali", id: "mood", desc: "Duygularini takip et" },
     { icon: Star, label: "Dilekler", id: "wishlist", desc: "Hayallerini listele" },
     { icon: Calendar, label: "Takvim", id: "dates", desc: "Ozel gunleri kaydet" },
+    { icon: SettingsIcon, label: "Ayarlar", id: "settings", desc: "Kisisellesttir" },
   ]
 
   const renderContent = () => {
@@ -188,6 +204,8 @@ export default function Home() {
     }
 
     switch (activeSection) {
+      case "tasks":
+        return <Tasks />
       case "gallery":
         return <Gallery />
       case "notes":
@@ -204,6 +222,8 @@ export default function Home() {
         return <Wishlist />
       case "dates":
         return <SpecialDates />
+      case "settings":
+        return <Settings />
       default:
         return (
           <section className="relative min-h-screen flex flex-col items-center justify-center px-4 pt-16 overflow-hidden">
@@ -213,6 +233,26 @@ export default function Home() {
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm mb-6 backdrop-blur-sm border border-primary/20">
                 <Heart className="w-4 h-4" />
                 <span>Hos geldin, {user.name}!</span>
+              </div>
+
+              {/* Stats Row */}
+              <div className="flex items-center justify-center gap-4 mb-6">
+                <button
+                  onClick={() => setActiveSection("tasks")}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+                >
+                  <Star className="w-4 h-4 text-yellow-500" />
+                  <span className="font-medium">{userPoints}</span>
+                  <span className="text-sm text-muted-foreground">puan</span>
+                </button>
+                <button
+                  onClick={() => setActiveSection("tasks")}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 hover:bg-orange-500/20 transition-colors"
+                >
+                  <Flame className="w-4 h-4 text-orange-500" />
+                  <span className="font-medium">{userStreak}</span>
+                  <span className="text-sm text-muted-foreground">gun serisi</span>
+                </button>
               </div>
 
               {/* Title */}

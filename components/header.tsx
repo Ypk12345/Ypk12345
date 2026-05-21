@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Menu, X, User, LogOut, Heart, Camera, Home, BookOpen, MessageCircle, Users, Settings, Sun, Moon, Music, Smile, Star, Calendar } from "lucide-react"
+import { Menu, X, User, LogOut, Heart, Camera, Home, BookOpen, MessageCircle, Users, Settings, Sun, Moon, Music, Smile, Star, Calendar, Target, Gift } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/lib/auth-context"
 import { useTheme } from "@/lib/theme-context"
@@ -19,6 +19,7 @@ export function Header({ onLoginClick, activeSection, onSectionChange }: HeaderP
 
   const navItems = [
     { label: "Ana Sayfa", id: "home", icon: Home },
+    { label: "Gorevler", id: "tasks", icon: Target },
     { label: "Galeri", id: "gallery", icon: Camera },
     { label: "Notlar", id: "notes", icon: BookOpen },
     { label: "Sohbet", id: "chat", icon: MessageCircle },
@@ -26,6 +27,7 @@ export function Header({ onLoginClick, activeSection, onSectionChange }: HeaderP
     { label: "Ruh Hali", id: "mood", icon: Smile },
     { label: "Dilekler", id: "wishlist", icon: Star },
     { label: "Takvim", id: "dates", icon: Calendar },
+    { label: "Ayarlar", id: "settings", icon: Settings },
   ]
 
   const handleNavClick = (id: string) => {
